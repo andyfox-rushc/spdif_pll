@@ -1,0 +1,54 @@
+### 48 kHz (FS_44K1=0)
+limits: Artix-7 -1, artix7_mmcm.json. Values were entered from memory of DS181/UG472, not copied from a specific revision. Check every number against the DS181 revision for your part before signing off a design, and correct this file if it differs.
+  stage 1: DIVCLK_DIVIDE=5  CLKFBOUT_MULT_F=48.000  CLKOUT0_DIVIDE_F=25.000
+    CLKIN1_PERIOD should be 10.000 ns
+    ok   f_in              100 MHz   limit 10 MHz .. 800 MHz   87.5% below max
+    ok   f_PFD              20 MHz   limit 10 MHz .. 450 MHz   95.6% below max
+    ok   f_VCO             960 MHz   limit 600 MHz .. 1200 MHz   20.0% below max
+    ok   f_out            38.4 MHz   limit 4.69 MHz .. 464 MHz   91.7% below max
+  stage 2: DIVCLK_DIVIDE=1  CLKFBOUT_MULT_F=16.000  CLKOUT0_DIVIDE_F=25.000  (fine phase shift)
+    CLKIN1_PERIOD should be 26.042 ns
+    ok   f_in             38.4 MHz   limit 10 MHz .. 800 MHz   95.2% below max
+    ok   f_PFD            38.4 MHz   limit 10 MHz .. 450 MHz   91.5% below max
+    ok   f_VCO           614.4 MHz   limit 600 MHz .. 1200 MHz   2.4% above min  <- close to the limit
+    ok   f_out          24.576 MHz   limit 4.69 MHz .. 464 MHz   94.7% below max
+  output: 24.576 MHz (exact: 24576000 Hz)
+  target: 24.576 MHz  error +0.000000 ppm  (exact)
+  fine phase shift: step 29.06 ps = 1/56 of the 614.4 MHz VCO period
+    max step rate 7.143 M/s at 14 PSCLK cycles per step -> steering range about +/-208 ppm
+    one step on a 1 kHz full-scale tone: error peak -134.8 dBFS (deterministic step only)
+    one step on a 20 kHz full-scale tone: error peak -108.7 dBFS (deterministic step only)
+RESULT: all limits met
+
+### 44.1 kHz (FS_44K1=1)
+limits: Artix-7 -1, artix7_mmcm.json. Values were entered from memory of DS181/UG472, not copied from a specific revision. Check every number against the DS181 revision for your part before signing off a design, and correct this file if it differs.
+  stage 1: DIVCLK_DIVIDE=5  CLKFBOUT_MULT_F=56.000  CLKOUT0_DIVIDE_F=12.500
+    CLKIN1_PERIOD should be 10.000 ns
+    ok   f_in              100 MHz   limit 10 MHz .. 800 MHz   87.5% below max
+    ok   f_PFD              20 MHz   limit 10 MHz .. 450 MHz   95.6% below max
+    ok   f_VCO            1120 MHz   limit 600 MHz .. 1200 MHz   6.7% below max
+    ok   f_out            89.6 MHz   limit 4.69 MHz .. 464 MHz   80.7% below max
+  stage 2: DIVCLK_DIVIDE=5  CLKFBOUT_MULT_F=63.000  CLKOUT0_DIVIDE_F=50.000  (fine phase shift)
+    CLKIN1_PERIOD should be 11.161 ns
+    ok   f_in             89.6 MHz   limit 10 MHz .. 800 MHz   88.8% below max
+    ok   f_PFD           17.92 MHz   limit 10 MHz .. 450 MHz   79.2% above min
+    ok   f_VCO         1128.96 MHz   limit 600 MHz .. 1200 MHz   5.9% below max
+    ok   f_out         22.5792 MHz   limit 4.69 MHz .. 464 MHz   95.1% below max
+  output: 22.5792 MHz (exact: 22579200 Hz)
+  target: 22.5792 MHz  error +0.000000 ppm  (exact)
+  fine phase shift: step 15.82 ps = 1/56 of the 1128.96 MHz VCO period
+    max step rate 7.143 M/s at 14 PSCLK cycles per step -> steering range about +/-113 ppm
+    one step on a 1 kHz full-scale tone: error peak -140.1 dBFS (deterministic step only)
+    one step on a 20 kHz full-scale tone: error peak -114.0 dBFS (deterministic step only)
+RESULT: all limits met
+
+### single-MMCM alternative, 48 kHz
+limits: Artix-7 -1, artix7_mmcm.json. Values were entered from memory of DS181/UG472, not copied from a specific revision. Check every number against the DS181 revision for your part before signing off a design, and correct this file if it differs.
+  closest single-MMCM settings for 24.576 MHz from 100 MHz, grade -1, integer CLKOUT0 divide (fine phase shift):
+     D        M        O        f_PFD          f_VCO            f_out    error ppm
+     5   57.750   47.000      20.0000      1155.0000       24.5744681   -62.333777
+     4   36.375   37.000      25.0000       909.3750       24.5777027   +69.283150
+     2   21.625   44.000      50.0000      1081.2500       24.5738636   -86.928859
+     4   43.250   44.000      25.0000      1081.2500       24.5738636   -86.928859
+     5   50.375   41.000      20.0000      1007.5000       24.5731707  -115.123222
+RESULT: closest is -62.333777 ppm (no exact single-MMCM setting; consider a cascade, checked with 'check')

@@ -1,0 +1,138 @@
+{
+  "name": "pll_ideas S/PDIF clock cleaner, Artix-7 MMCM version, 48 kHz",
+  "phase_unit": "UI (one biphase cell, 1/(128 fs))",
+  "notes": "Built from the RTL by hand; each block cites its source. The external-PLL version has the same loop gain (actuator 4.547474e-05 vs 4.547474e-05 UI/s per LSB).",
+  "report_hz": [
+    5,
+    100,
+    1000
+  ],
+  "measured": {
+    "gear 0": {
+      "5": 15.3,
+      "100": 62.9,
+      "1000": 104.6
+    }
+  },
+  "report": "spdif_loop_report.txt, made by loop_model.py",
+  "measured_source": "tb/run.sh mmcm, 2026-12-21 (jit5, jit100, jit1k scenarios)",
+  "cases": [
+    {
+      "name": "gear 6",
+      "blocks": [
+        {
+          "type": "iir1",
+          "alpha": 0.0078125,
+          "rate": 6144000.0,
+          "from": "rtl/loop_filter.v:24-30 pre-filter, updated per fill_stb (once per UI)"
+        },
+        {
+          "type": "iir1",
+          "alpha": 0.03125,
+          "rate": 97656.25,
+          "from": "rtl/loop_filter.v:49-50 IIR, shift 11-g, updated per tick (1024 clk)"
+        },
+        {
+          "type": "gain",
+          "k": 8388608,
+          "from": "rtl/loop_filter.v:53-54 prop = (y>>>15)<<<g; y holds 2^32 per UI -> 2^(17+g) fcw LSB per UI"
+        },
+        {
+          "type": "pi",
+          "kp": 1,
+          "ki": 0.000244140625,
+          "rate": 97656.25,
+          "from": "rtl/loop_filter.v:59-61,72 integ += prop<<<g per tick; total = integ>>>18 + prop"
+        },
+        {
+          "type": "integrator",
+          "k": 4.547473508864641e-05,
+          "from": "rtl/artix7/mmcm_phase_stepper.v: 175*corr/2^36 steps per clk at 100 MHz, 1/(56*614.4 MHz) s per step, times f_UI -> UI/s per fcw LSB"
+        },
+        {
+          "type": "delay",
+          "seconds": 2e-07,
+          "from": "approx. pipeline: fcw register, inc register, PSDONE (12 clk), gray-pointer sync; negligible at these bandwidths"
+        }
+      ]
+    },
+    {
+      "name": "gear 3",
+      "blocks": [
+        {
+          "type": "iir1",
+          "alpha": 0.0078125,
+          "rate": 6144000.0,
+          "from": "rtl/loop_filter.v:24-30 pre-filter, updated per fill_stb (once per UI)"
+        },
+        {
+          "type": "iir1",
+          "alpha": 0.00390625,
+          "rate": 97656.25,
+          "from": "rtl/loop_filter.v:49-50 IIR, shift 11-g, updated per tick (1024 clk)"
+        },
+        {
+          "type": "gain",
+          "k": 1048576,
+          "from": "rtl/loop_filter.v:53-54 prop = (y>>>15)<<<g; y holds 2^32 per UI -> 2^(17+g) fcw LSB per UI"
+        },
+        {
+          "type": "pi",
+          "kp": 1,
+          "ki": 3.0517578125e-05,
+          "rate": 97656.25,
+          "from": "rtl/loop_filter.v:59-61,72 integ += prop<<<g per tick; total = integ>>>18 + prop"
+        },
+        {
+          "type": "integrator",
+          "k": 4.547473508864641e-05,
+          "from": "rtl/artix7/mmcm_phase_stepper.v: 175*corr/2^36 steps per clk at 100 MHz, 1/(56*614.4 MHz) s per step, times f_UI -> UI/s per fcw LSB"
+        },
+        {
+          "type": "delay",
+          "seconds": 2e-07,
+          "from": "approx. pipeline: fcw register, inc register, PSDONE (12 clk), gray-pointer sync; negligible at these bandwidths"
+        }
+      ]
+    },
+    {
+      "name": "gear 0",
+      "blocks": [
+        {
+          "type": "iir1",
+          "alpha": 0.0078125,
+          "rate": 6144000.0,
+          "from": "rtl/loop_filter.v:24-30 pre-filter, updated per fill_stb (once per UI)"
+        },
+        {
+          "type": "iir1",
+          "alpha": 0.00048828125,
+          "rate": 97656.25,
+          "from": "rtl/loop_filter.v:49-50 IIR, shift 11-g, updated per tick (1024 clk)"
+        },
+        {
+          "type": "gain",
+          "k": 131072,
+          "from": "rtl/loop_filter.v:53-54 prop = (y>>>15)<<<g; y holds 2^32 per UI -> 2^(17+g) fcw LSB per UI"
+        },
+        {
+          "type": "pi",
+          "kp": 1,
+          "ki": 3.814697265625e-06,
+          "rate": 97656.25,
+          "from": "rtl/loop_filter.v:59-61,72 integ += prop<<<g per tick; total = integ>>>18 + prop"
+        },
+        {
+          "type": "integrator",
+          "k": 4.547473508864641e-05,
+          "from": "rtl/artix7/mmcm_phase_stepper.v: 175*corr/2^36 steps per clk at 100 MHz, 1/(56*614.4 MHz) s per step, times f_UI -> UI/s per fcw LSB"
+        },
+        {
+          "type": "delay",
+          "seconds": 2e-07,
+          "from": "approx. pipeline: fcw register, inc register, PSDONE (12 clk), gray-pointer sync; negligible at these bandwidths"
+        }
+      ]
+    }
+  ]
+}

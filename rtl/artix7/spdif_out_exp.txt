@@ -1,0 +1,8 @@
+The spdif output signal is a cleaned up version of spdif_in.
+
+The mclk_out is 512 fs where fs is the audio clock for S/PDIF.
+
+The total harmonic distortion on the mclk out should be greater than 100db
+
+The system's principles of operation are shown in file docs/spdif_mmcm_clock_cleaner.pdf
+
