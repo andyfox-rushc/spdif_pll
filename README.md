@@ -1,7 +1,7 @@
 # spdif_pll
 Recovery of clean audio clock from jittery spdif
 
-At first glance it might appear easy to extract a clock from a slow incoming signal (eg extracting a 44.1kHz clock from an incoming s/pdif audio stream) for example by oversampling. But it isn't !
+At first glance it might appear easy to extract a clock from a slow incoming signal (eg extracting a 44.1kHz or 48kHz clock from an incoming s/pdif audio stream) for example by oversampling. But it isn't !
 
 These files show the theory of operation and practical rtl implementation for such a clock extractor.
 
